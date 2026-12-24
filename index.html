@@ -188,4 +188,26 @@ stop.onclick=finish;paint();spawn();bonusTimer=setInterval(()=>{if(Date.now()>=e
 } }
 function refreshBonus(){for(let id of ['home','result']){let parent=$(id);let b=parent.querySelector('.bonusEntry');if(!b){b=document.createElement('button');b.className='bonusEntry';b.onclick=bonusMenu;parent.append(b)}b.textContent='🎮 Bonusspiele · '+Object.values(p.bonusTickets).reduce((a,b)=>a+b,0)+' Tickets'}}
 const originalDashboard=dashboard;dashboard=function(){originalDashboard();refreshBonus()};refreshBonus();
-</script></html>
+</script><style>
+/* Final shared component palette: no fixed navy on record or bonus surfaces. */
+body[data-theme] .city.recordCard, body .city.recordCard {background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:var(--depth)!important}
+body .city.recordCard .recordAttack {background:var(--action)!important;color:var(--atext)!important;border:1px solid var(--a2)!important;box-shadow:0 4px 0 var(--edge),inset 0 1px 0 #ffffff55!important;height:50px;min-height:50px;max-height:50px}
+body .city.recordCard .recordAttack:active:not(:disabled){box-shadow:0 1px 0 var(--edge)!important}
+body .recordEmblem{background:var(--chip)!important;border-color:var(--line)!important;color:var(--gold)!important;box-shadow:var(--depth)!important}
+body .recordEmblem svg path[stroke]:not([stroke="none"]){stroke:var(--gold)}
+body .recordEmblem svg path[fill]:not([fill="none"]){fill:var(--a2)}
+body .recordEmblem svg path:last-child{fill:var(--gold)}
+body .recordInfo strong,body .recordScore{color:var(--ink)!important}body .recordScore b{color:var(--gold)!important}
+body main nav button{background:transparent;box-shadow:none;border-color:transparent;color:var(--muted)}body main nav button.selected{background:var(--chip);color:var(--gold);border-color:var(--line);box-shadow:var(--depth)}
+body main .shop button.avatarSelected{border-color:var(--accent)!important;background:var(--chip)!important}
+body main .map{background:var(--panel);border-color:var(--line)}
+body main #comboTrack span{background:var(--edge)}body main #comboTrack .lit{background:var(--accent)}
+body main .xpFloat{color:var(--good)}body main .welcome p,body main small{color:var(--muted)}
+body #bonusPanel,body #bonusPanel:has(.memoryBoard),body #bonusPanel:has(.treasureBoard),body #bonusPanel:has(.arcadeGrid),body #bonusPanel:has(.rainGrid){background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:var(--depth)!important}
+body #bonusPanel h2{color:var(--gold)!important;text-shadow:none}
+body #bonusPanel .memoryBack{background:var(--panel);border-color:var(--line);color:var(--gold)}body #bonusPanel .memoryFront{background:var(--surface);color:var(--ink);border-color:var(--line)}body #bonusPanel .memoryFront small{color:var(--muted)}body #bonusPanel .matched .memoryFront{background:#d7f8e4;color:#145333;border-color:#32b77a}
+body #bonusPanel .arcadeSound,body #bonusPanel>button{background:var(--action)!important;color:var(--atext)!important;border-color:var(--a2)!important;box-shadow:0 4px 0 var(--edge)!important}
+body #bonusPanel .rainMeter{accent-color:var(--accent)}body #bonusPanel .rainStatus{color:var(--gold)}
+body button:focus-visible,body input:focus-visible,body select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body main section button:active:not(:disabled){box-shadow:0 1px 0 var(--edge)!important}
+</style></html>
