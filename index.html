@@ -116,25 +116,28 @@ const dialogueContexts={"hablar": {"pres": [[1, "— ¿Con quién ___ por teléf
 for(const [v,ts] of Object.entries(dialogueContexts)) for(const [t,items] of Object.entries(ts)) fullSentences[v][t].push(...items);
 const revisedComplements={"hablar": ["con la profesora", "por teléfono"], "estudiar": ["en la biblioteca", "para el examen"], "trabajar": ["en el centro", "en una oficina"], "vivir": ["cerca del mar", "en Valencia"], "comer": ["en casa", "con la familia"], "beber": ["agua", "un zumo de naranja"], "comprar": ["fruta en el mercado", "un billete de tren"], "escuchar": ["música en casa", "la radio"], "mirar": ["por la ventana", "las fotos del viaje"], "necesitar": ["ayuda", "más tiempo"], "aprender": ["palabras nuevas", "a tocar la guitarra"], "leer": ["un libro", "las noticias"], "escribir": ["un mensaje", "una carta"], "abrir": ["la ventana", "la puerta"], "viajar": ["en tren", "a Madrid"], "visitar": ["el museo", "a la familia"], "tomar": ["el autobús", "un café"], "vender": ["ropa por internet", "libros usados"], "recibir": ["una carta", "buenas noticias"], "cocinar": ["pasta", "para toda la familia"], "ayudar": ["a los vecinos", "en casa"], "buscar": ["las llaves", "información en internet"], "llegar": ["a las ocho", "a tiempo"], "llevar": ["una mochila", "ropa cómoda"], "pasar": ["la tarde en casa", "las vacaciones en Galicia"], "entrar": ["por la puerta principal", "en la biblioteca"], "esperar": ["en la estación", "el autobús"], "llamar": ["al médico", "por teléfono"], "preguntar": ["por el precio", "por el horario"], "responder": ["a las preguntas", "a los mensajes"], "caminar": ["hasta el centro", "por el parque"], "correr": ["por el parque", "cinco kilómetros"], "ser": ["muy puntual", "responsable"], "estar": ["en casa", "de buen humor"], "tener": ["tiempo libre", "mucho trabajo"], "ir": ["al cine", "a la piscina"], "hacer": ["deporte", "una excursión"], "poder": ["terminar el trabajo", "salir temprano"], "querer": ["aprender español", "viajar a Chile"], "decir": ["la verdad", "algo importante"], "venir": ["a clase", "en bicicleta"], "salir": ["de casa temprano", "con amigos"], "poner": ["los platos en la mesa", "música"], "saber": ["la respuesta", "el resultado"], "conocer": ["a los vecinos", "a gente nueva"], "ver": ["una película", "a los amigos"], "dar": ["clases de música", "un paseo"], "jugar": ["al tenis", "al fútbol"], "dormir": ["ocho horas", "hasta tarde"], "pedir": ["una pizza", "ayuda"], "empezar": ["a trabajar", "un curso de español"], "preferir": ["el tren al autobús", "la playa a la montaña"], "pensar": ["en el futuro", "en una solución"], "entender": ["las instrucciones", "el problema"], "volver": ["a casa", "en tren"], "encontrar": ["las llaves", "una solución"], "sentir": ["frío", "mucha alegría"], "seguir": ["las instrucciones", "estudiando"], "traer": ["comida", "los libros"], "oír": ["la música", "el ruido de la calle"]};
 
-// Contextual sentence bank: explicit tense and person remain visible.
-const subjectVariants=[['yo','yo'],['tú','tú'],['Laura','el profesor'],['Ana y yo','nosotros'],['vosotros','tú y Marta'],['mis amigos','los estudiantes']];
+// Natural contexts; the target tense and person are displayed separately.
+const subjectVariants=[['yo','yo'],['tú','tú'],['Laura','mi hermano'],['Ana y yo','nosotros'],['vosotros','vosotros'],['mis amigos','los vecinos']];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 const contextPatterns={
-pres:[(s,x)=>`Por lo general, ${s} ___ ${x}.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} ___ ${x} casi todos los días.`,(s,x)=>`Es una costumbre: ${s} ___ ${x} habitualmente.`],
-ind:[(s,x)=>`Ayer por la tarde, ${s} ___ ${x}.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} ___ ${x} el sábado pasado.`,(s,x)=>`El mes pasado, durante las vacaciones, ${s} ___ ${x}.`],
-perf:[(s,x)=>`En lo que va de semana, ${s} ___ ${x}.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} ya ___ ${x} hoy.`,(s,x)=>`Hasta ahora, este mes, ${s} ___ ${x}.`],
-imp:[(s,x)=>`Hace años, ${s} ___ ${x} con frecuencia.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} ___ ${x} habitualmente en aquella época.`,(s,x)=>`Antes era diferente: ${s} ___ ${x} a menudo.`],
-fut:[(s,x)=>`En el futuro, probablemente ${s} ___ ${x}.`,(s,x)=>`Es una predicción para el próximo mes: ${s} ___ ${x}.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} seguramente ___ ${x} en el futuro.`,(s,x)=>`Si todo va bien, el año que viene ${s} ___ ${x}.`],
-cond:[(s,x)=>`En una situación ideal, ${s} ___ ${x}.`,(s,x)=>`${s[0].toUpperCase()+s.slice(1)} ___ ${x} si fuera posible.`,(s,x)=>`Si las circunstancias fueran diferentes, ${s} ___ ${x}.`]
+pres:[(s,x)=>`Los fines de semana, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} normalmente ___ ${x}.`,(s,x)=>`Durante la semana, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} ___ ${x} casi todos los días.`],
+ind:[(s,x)=>`Ayer, después de comer, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} ___ ${x} el sábado pasado.`,(s,x)=>`El lunes pasado, ${s} ___ ${x}.`,(s,x)=>`Hace dos días, ${s} ___ ${x}.`],
+perf:[(s,x)=>`Esta semana, ${s} ya ___ ${x}.`,(s,x)=>`${cap(s)} ___ ${x} varias veces este mes.`,(s,x)=>`Hoy, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} nunca ___ ${x}.`],
+imp:[(s,x)=>`Antes, ${s} ___ ${x} casi todos los días.`,(s,x)=>`En aquella época, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} siempre ___ ${x} durante las vacaciones.`,(s,x)=>`Hace unos años, ${s} ___ ${x} a menudo.`],
+fut:[(s,x)=>`Cuando termine el curso, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} seguramente ___ ${x} el próximo verano.`,(s,x)=>`Dentro de unos años, ${s} ___ ${x}.`,(s,x)=>`Si todo sale bien, ${s} ___ ${x} la semana que viene.`],
+cond:[(s,x)=>`Con un poco más de tiempo, ${s} ___ ${x}.`,(s,x)=>`${cap(s)} ___ ${x} si pudiera${s==='vosotros'?'is':s==='nosotros'||s==='Ana y yo'?'mos':s==='mis amigos'||s==='los vecinos'?'n':s==='tú'?'s':''}.`,(s,x)=>`Si no hubiera ningún problema, ${s} ___ ${x}.`]
 };
-for(const v of all){const w=v.v,d=fullSentences[w],tails=revisedComplements[w];if(!tails)throw Error('Missing context: '+w);
+const badIntro=/es una (?:predicción|costumbre)|creo que pablo|en una situación ideal|si las circunstancias fueran diferentes/i;
+for(const v of all){const w=v.v,d=fullSentences[w],tails=revisedComplements[w];
 for(const t of Object.keys(contextPatterns)){
 const generated=[];for(let n=0;n<6;n++)for(let j=0;j<contextPatterns[t].length;j++)generated.push([n,contextPatterns[t][j](subjectVariants[n][j%2],tails[(n+j)%2])]);
-// Retain only clearly contextualized original material; replace repetitive future bank entirely.
-const cues={pres:/normalmente|siempre|cada |todos los|habitual|a menudo|los domingos|los lunes/i,ind:/ayer|pasad[oa]|anoche|anteayer|hace \d/i,perf:/hoy|esta semana|este mes|hasta ahora|ya |has |hemos /i,imp:/antes|de pequeñ|de niñ|cuando era|cuando tenía|solía|en aquella época/i,cond:/si |en tu lugar|por favor|me encantaría/i};
-const old=t==='fut'?[]:d[t].filter(([n,x])=>cues[t].test(x)&&!x.includes('Creo que Pablo'));
+const cues={pres:/normalmente|siempre|cada |todos los|habitual|a menudo|los domingos|los lunes/i,ind:/ayer|pasad[oa]|anoche|anteayer|hace \d/i,perf:/hoy|esta semana|este mes|hasta ahora|ya |has |hemos /i,imp:/antes|de pequeñ|de niñ|cuando era|cuando tenía|solía|en aquella época/i,fut:/mañana|cuando|próxim|seguro|dentro de|año que viene|prometo/i,cond:/si |en tu lugar|por favor|me encantaría/i};
+const old=d[t].filter(([n,x])=>cues[t].test(x)&&!badIntro.test(x));
 d[t]=[...new Map([...old,...generated].map(x=>[x[1],x])).values()];
 }
-for(const t of ['cmd','neg']){d[t]=d[t].filter(([n,x])=>n>0&&!/\bno\s+___/i.test(x));}
+for(const t of ['cmd','neg']){const tail=newContexts[w][1];const old=d[t].filter(([n,x])=>n>0&&!badIntro.test(x)&&!/\bno\s+___/i.test(x)).map(([n,x])=>[n,x.replace(/\s*\(tú\)/g,'')]);
+const extra=tail&&!['poder','querer','necesitar'].includes(w)?(t==='cmd'?[[1,`Marta, ___ ${tail}, por favor.`],[1,`Pablo, cuando puedas, ___ ${tail}.`]]:[[1,`Marta, por favor, ___ ${tail}.`],[1,`Pablo, ___ ${tail}, ¿vale?`]]):[];
+d[t]=[...new Map([...old,...extra].map(x=>[x[1],x])).values()];}
 }
 
 function sentence(q){return q.line;}
