@@ -1,4 +1,4 @@
-const VERSION='verbomania-pwa-5';
+const VERSION='verbomania-pwa-6';
 const SCOPE=self.registration.scope;
 const CACHE=VERSION+':'+SCOPE;
 const ASSETS=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
